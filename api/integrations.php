@@ -1,0 +1,5 @@
+<?php
+require __DIR__.'/bootstrap.php';$u=require_role(['admin']);
+if($_SERVER['REQUEST_METHOD']==='GET')json_out(['payment'=>['provider'=>'SSLCOMMERZ','enabled'=>!empty($config['sslcommerz']['enabled']),'sandbox'=>!empty($config['sslcommerz']['sandbox']),'credentials_present'=>!empty($config['sslcommerz']['store_id'])&&!empty($config['sslcommerz']['store_passwd'])],'email'=>['enabled'=>!empty($config['mail']['enabled']),'phpmailer_installed'=>is_file(dirname(__DIR__).'/vendor/autoload.php')],'sms'=>['enabled'=>!empty($config['sms']['enabled']),'endpoint_present'=>!empty($config['sms']['endpoint'])],'consultation_fee'=>$config['consultation_fee']??'500.00']);
+if($_SERVER['REQUEST_METHOD']==='POST'){require_csrf();$d=body();if(($d['action']??'')!=='test-email')json_out(['error'=>'Unknown action.'],422);send_notice($u['email'],'CareOrbit email test','Your CareOrbit email notification setup is working.');audit('integration_test_email');json_out(['message'=>'Test notification queued. Check server mail logs and inbox; delivery is not guaranteed.']);}
+json_out(['error'=>'Method not allowed.'],405);

@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/bootstrap.php';$u=require_role(['admin']);require_csrf();$d=body();$id=filter_var($d['id']??null,FILTER_VALIDATE_INT);$status=$d['status']??'';if(!$id||!in_array($status,['active','suspended'],true))json_out(['error'=>'Invalid user update.'],422);$q=$pdo->prepare("UPDATE users SET status=? WHERE id=? AND role='doctor'");$q->execute([$status,$id]);json_out(['message'=>'Doctor account updated.']);
